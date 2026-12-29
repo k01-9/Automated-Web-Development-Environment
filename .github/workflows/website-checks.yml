@@ -1,0 +1,30 @@
+name: Website checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  website-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Verify website entry point
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "DevOps Project-1/Website/index.html"
+          echo "Website entry point exists and is not empty."
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Check PHP syntax
+        run: php -l "DevOps Project-1/Website/sendemail.php"
